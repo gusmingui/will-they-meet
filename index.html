@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will Kevin & Kyle Ever Meet?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0e0c;
+      --surface: #1a1916;
+      --border: rgba(255,255,255,0.08);
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --text: #f0ece3;
+      --muted: #888070;
+      --yes: #6dbf8a;
+      --no: #d97b6b;
+      --maybe: #c9a84c;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .wrapper {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .oracle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 1.5rem;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: opacity 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .oracle-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.4;
+    }
+
+    .oracle-placeholder {
+      font-size: 15px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .oracle-glyph {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .oracle-answer {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .oracle-answer.yes  { color: var(--yes); }
+    .oracle-answer.no   { color: var(--no); }
+    .oracle-answer.maybe { color: var(--maybe); }
+
+    .oracle-reason {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gold);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 36px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:hover  { background: var(--gold-light); }
+    .btn:active { transform: scale(0.97); }
+
+    .counter {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      letter-spacing: 0.05em;
+      min-height: 18px;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.3;
+      margin: 2rem auto;
+    }
+
+    .footer {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.5;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <p class="eyebrow">The Oracle Speaks</p>
+    <h1>Will <span>Kevin</span> &amp; <span>Kyle</span><br>Ever Meet?</h1>
+    <p class="tagline">An ancient question. A randomized answer.</p>
+
+    <div class="oracle-card" id="card">
+      <p class="oracle-placeholder">Press the button to consult the oracle</p>
+    </div>
+
+    <button class="btn" onclick="consult()">Ask Burkey</button>
+    <p class="counter" id="counter"></p>
+
+    <div class="divider"></div>
+    <p class="footer">Powered by fate &amp; Math.random()</p>
+  </div>
+
+  <script>
+    const outcomes = [
+      { glyph: "✦", answer: "Yes!", cls: "yes",   reason: "" },
+      { glyph: "✦", answer: "Yes!", cls: "yes",   reason: "" },
+      { glyph: "✦", answer: "Yes!", cls: "yes",   reason: "" },
+      { glyph: "✦", answer: "Yes!", cls: "yes",   reason: "" },
+      { glyph: "✦", answer: "Yes!", cls: "yes",   reason: "" },
+      { glyph: "✦", answer: "Yes!", cls: "yes",   reason: "" },
+      { glyph: "✕", answer: "No.",  cls: "no",    reason: "" },
+      { glyph: "✕", answer: "No.",  cls: "no",    reason: "" },
+      { glyph: "✕", answer: "No.",  cls: "no",    reason: "" },
+      { glyph: "✕", answer: "No.",  cls: "no",    reason: "" },
+      { glyph: "◈", answer: "Maybe...", cls: "maybe", reason: "The oracle is uncertain. Check back during Mercury retrograde." },
+      { glyph: "◈", answer: "Maybe...", cls: "maybe", reason: "Only if one of them actually plans something." },
+      { glyph: "◈", answer: "Maybe...", cls: "maybe", reason: "Depends entirely on whether Kevin checks his messages." },
+    ];
+
+    let count = 0;
+
+    function consult() {
+      const card = document.getElementById('card');
+      const counter = document.getElementById('counter');
+      card.style.opacity = '0.2';
+      setTimeout(() => {
+        const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
+        card.innerHTML = `
+          <div class="oracle-glyph">${pick.glyph}</div>
+          <p class="oracle-answer ${pick.cls}">${pick.answer}</p>
+          ${pick.reason ? `<p class="oracle-reason">${pick.reason}</p>` : ""}
+        `;
+        card.style.opacity = '1';
+        count++;
+        counter.textContent = count === 1 ? '1 consultation' : count + ' consultations';
+      }, 250);
+    }
+  </script>
+</body>
+</html>
